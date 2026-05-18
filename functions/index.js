@@ -1,11 +1,14 @@
 const { onRequest } = require("firebase-functions/https");
 const logger = require("firebase-functions/logger");
+const { defineSecret } = require("firebase-functions/params");
+
+const GOOGLE_API_KEY = defineSecret("GOOGLE_API_KEY");
 
 const { chatFlow } = require("./flow");
 
 exports.chat = onRequest(
     {
-        secrets: ["GOOGLE_API_KEY"],
+        secrets: [GOOGLE_API_KEY],
     },
     async (req, res) => {
 
